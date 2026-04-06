@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Arena Prime | Mental Speed Training</title>
+    <meta name="description" content="Extreme mental math trainer. Master squares, cubes, roots, and complex arithmetic in a high-performance practice arena.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fallback / Critical styles */
+        :root { --bg: #050505; --text: #ffffff; }
+        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; height: 100vh; overflow: hidden; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="prime-arena">
+    <!-- Immersive Background -->
+    <div class="prime-bg">
+        <div class="prime-glow prime-glow-1"></div>
+        <div class="prime-glow prime-glow-2"></div>
+        <div class="prime-grid-overlay"></div>
+    </div>
+
+    <!-- Layout Wrapper -->
+    <div id="prime-app">
+        <!-- Floating Header -->
+        <header class="prime-nav">
+            <div class="prime-container flex-row">
+                <div class="arena-logo">
+                    <i data-lucide="zap" class="prime-icon"></i>
+                    <span>Math<span class="prime-cyan">Arena</span></span>
+                </div>
+                <div class="prime-stats">
+                    <div class="xp-badge">
+                        <span class="xp-label">Total Solved</span>
+                        <span class="xp-val" id="global-counter">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="prime-main prime-container">
+            <!-- Home: Dashboard Mode -->
+            <section id="prime-home" class="view-active">
+                <div class="prime-grid" id="module-grid">
+                    <!-- Topics added via JS or manually for control -->
+                    <div class="prime-module" data-topic="square" style="--hue: 200;" onclick="app.start('square')">
+                        <div class="module-content">
+                            <i data-lucide="layout-grid" class="mod-icon"></i>
+                            <h3>Square</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="cube" style="--hue: 280;" onclick="app.start('cube')">
+                        <div class="module-content">
+                            <i data-lucide="box" class="mod-icon"></i>
+                            <h3>Cube</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="square-root" style="--hue: 180;" onclick="app.start('square-root')">
+                        <div class="module-content">
+                            <i data-lucide="radical" class="mod-icon"></i>
+                            <h3>Square Root</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="cube-root" style="--hue: 250;" onclick="app.start('cube-root')">
+                        <div class="module-content">
+                            <i data-lucide="move-3d" class="mod-icon"></i>
+                            <h3>Cube Root</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="table" style="--hue: 40;" onclick="app.start('table')">
+                        <div class="module-content">
+                            <i data-lucide="table-2" class="mod-icon"></i>
+                            <h3>Tables</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="percentage" style="--hue: 150;" onclick="app.start('percentage')">
+                        <div class="module-content">
+                            <i data-lucide="percent" class="mod-icon"></i>
+                            <h3>Percentage</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="fraction" style="--hue: 15;" onclick="app.start('fraction')">
+                        <div class="module-content">
+                            <i data-lucide="divide" class="mod-icon"></i>
+                            <h3>Fraction</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="data-interpretation" style="--hue: 120;" onclick="app.start('data-interpretation')">
+                        <div class="module-content">
+                            <i data-lucide="bar-chart-3" class="mod-icon"></i>
+                            <h3>Data Interpretation</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="simplification" style="--hue: 330;" onclick="app.start('simplification')">
+                        <div class="module-content">
+                            <i data-lucide="layers-3" class="mod-icon"></i>
+                            <h3>Simplification</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="addition" style="--hue: 210;" onclick="app.start('addition')">
+                        <div class="module-content">
+                            <i data-lucide="plus" class="mod-icon"></i>
+                            <h3>Addition</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="subtraction" style="--hue: 0;" onclick="app.start('subtraction')">
+                        <div class="module-content">
+                            <i data-lucide="minus" class="mod-icon"></i>
+                            <h3>Subtraction</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="multiply" style="--hue: 100;" onclick="app.start('multiply')">
+                        <div class="module-content">
+                            <i data-lucide="x" class="mod-icon"></i>
+                            <h3>Multiplication</h3>
+                        </div>
+                    </div>
+                    <div class="prime-module" data-topic="divide" style="--hue: 50;" onclick="app.start('divide')">
+                        <div class="module-content">
+                            <i data-lucide="slash" class="mod-icon"></i>
+                            <h3>Division</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice: Extreme Focus -->
+            <section id="prime-arena" class="hidden">
+                <div class="arena-chamber">
+                    <header class="chamber-head">
+                        <button class="prime-btn-icon" onclick="app.home()">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <h2 id="prime-title">SQUARE</h2>
+                        <div class="prime-modes">
+                            <button class="mode-tag active" id="mode-display">TIME RUN</button>
+                            <div class="mode-select-prime">
+                                <button onclick="app.setMode('time-run')">T</button>
+                                <button onclick="app.setMode('question-run')">Q</button>
+                                <button onclick="app.setMode('fastest-finger')">F</button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="chamber-body">
+                        <div class="prime-stat-row">
+                            <div class="p-stat">
+                                <span class="p-label" id="timer-label">TIME</span>
+                                <span class="p-val" id="timer-val">60s</span>
+                            </div>
+                            <div class="p-stat glow">
+                                <span class="p-label">SOLVED</span>
+                                <span class="p-val" id="solved-val">0</span>
+                            </div>
+                        </div>
+
+                        <div id="data-view-prime" class="hidden"></div>
+
+                        <div class="prime-question-box">
+                            <div class="q-display" id="q-text">12 &times; 12 = ?</div>
+                            <div class="input-wrapper-prime">
+                                <input type="number" id="prime-input" placeholder="?" autofocus autocomplete="off">
+                                <div class="p-indicator" id="p-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results: Summary -->
+            <section id="prime-results" class="hidden">
+                <div class="prime-summary-card glass">
+                    <div class="p-summary-rays"></div>
+                    <div class="p-trophy"><i data-lucide="award"></i></div>
+                    <h2>Session Summary</h2>
+                    <div class="p-result-stats">
+                        <div class="pr-stat">
+                            <span class="pr-l">Correct</span>
+                            <span class="pr-v" id="res-correct">0</span>
+                        </div>
+                        <div class="pr-stat">
+                            <span class="pr-l">Performance</span>
+                            <span class="pr-v" id="res-perf">12.4s</span>
+                        </div>
+                    </div>
+
+                    <div id="history-analysis"></div>
+
+                    <button class="prime-btn-main" onclick="app.home()">Back to Arena</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Interaction Script -->
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const input = document.getElementById('prime-input');
+            input.addEventListener('input', () => app.onInput());
+            input.addEventListener('keypress', (e) => { if(e.key === 'Enter') app.verify(); });
+        });
+    </script>
+</body>
+</html>
